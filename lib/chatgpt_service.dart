@@ -171,7 +171,7 @@ Rules:
         '/chat/completions',
         data: {
           // Use a chat-completions compatible model.
-          'model': 'gpt-5-mini',
+          'model': 'gpt-6-luna',
           'messages': [
             {
               'role': 'system',
@@ -184,7 +184,10 @@ Rules:
               'content': prompt,
             },
           ],
+          // Luna only accepts temperature when reasoning is off.
+          'reasoning_effort': 'none',
           'temperature': 1.0,
+          'max_completion_tokens': 16000,
         },
       );
 
